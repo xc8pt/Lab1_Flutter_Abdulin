@@ -1,37 +1,58 @@
+import 'dart:io';
+import 'package:todo_app/todo.dart';
+import 'package:todo_app/todo_repositoriy.dart';
+
 void main() {
-  // print('Hello World!');
-  /*
-  String name = 'Rinat';
-  String? name2 = null;
-  var count = 0;
-  var title = 'Учить Rust';
-  var x = 5;
-  // x = 'Hello';
-  final id;
-  id = 5;
-  const appName = 'TodoApp';
-  print('$name, $name2, ${count + 5}');
-*/
-  List<String> tags = ['Kakascke', 'Kalledg'];
-  Map<String, dynamic> data = {'key': 'value', 'num': 10};
-  Set<int> numbers = {1, 2, 3, 1};
-  String greet(String name) => 'Hello $name';
-
-  printTodo(title: "Купить поесть");
-  printTodo(title: "Сделать домашку", done: true);
+  TodoRepositoriy todo = TodoRepositoriy();
+  printMenu();
+  while(true) {
+    stdout.write('> ');
+    String? input = stdin.readLineSync();
+    if (input == null) {
+      continue;
+    }
+    input = input.trim();
+    if(input.isEmpty) {
+      continue;
+    }
+    bool shouldExit = handleCommand(repo, input);
+    if (shouldExit) {
+      break;
+    }
+  }
 }
-void printTodo({required String title, bool done = false}) {
-  print('${done ? '+' : '-'} $title');
-}
-/*
-class Todo {
-  final int id;
-  String title;
-  bool isDone;
 
-  Todo({required this.id, required this.title, this.isDone = false});
-
-  @override
-  String toString
+bool handleCommand(repo, String input) {
 }
-*/
+
+void printMenu() {
+  print('Приложение todo');
+  print('Команды');
+  print(' add <текст>       - добавить задачу');
+  print(' list              - показать список');
+  print(' done<id>          - отметить выполненной');
+  print(' delete<id>        - удалить задачу');
+  print(' exit              - выход');
+  print('');
+}
+
+void addCommand(TodoRepositoriy repo, String input) {
+  if(input.length <= 4) {
+    print('Ошибка: введите текст!');
+    return;
+  }
+  String title = input.substring(4).trim();
+  repo.add(title);
+  print('Задача добавлена');
+}
+
+void listCommand(TodoRepositoriy repo) {
+  List<Todo> todos = repo.getAll();
+  if (todos.isEmpty) {
+    print('Список задач пуст!');
+    return;
+  }
+  for (var todo in todos) {
+    print(todo);
+  }
+}
