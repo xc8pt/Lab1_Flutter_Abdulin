@@ -1,6 +1,12 @@
 import 'dart:io';
 import '../lib/todo.dart';
 import '../lib/todo_repositoriy.dart';
+import 'package:ansicolor/ansicolor.dart';
+
+final AnsiPen greenPen = AnsiPen()..green();
+final AnsiPen redPen = AnsiPen()..red();
+final AnsiPen bluePen = AnsiPen()..blue();
+final AnsiPen yellowPen = AnsiPen()..yellow();
 
 void main() {
   TodoRepositoriy repo = TodoRepositoriy();
@@ -24,30 +30,30 @@ void main() {
 
 
 void printMenu() {
-  print('Приложение todo');
-  print('Команды');
-  print(' add <текст>       - добавить задачу');
-  print(' list              - показать список');
-  print(' done<id>          - отметить выполненной');
-  print(' delete<id>        - удалить задачу');
-  print(' exit              - выход');
-  print('');
+  print(yellowPen('Консольное Приложение todo'));
+  print(bluePen('Команды'));
+  print(bluePen(' add <текст>       - добавить задачу'));
+  print(bluePen(' list              - показать список'));
+  print(bluePen(' done<id>          - отметить выполненной'));
+  print(bluePen(' delete<id>        - удалить задачу'));
+  print(bluePen(' exit              - выход'));
+  print(yellowPen(''));
 }
 
 void addCommand(TodoRepositoriy repo, String input) {
   if(input.length <= 4) {
-    print('Ошибка: введите текст!');
+    print(redPen('Ошибка: введите текст!'));
     return;
   }
   String title = input.substring(4).trim();
   repo.add(title);
-  print('Задача добавлена');
+  print(greenPen('Задача добавлена'));
 }
 
 void listCommand(TodoRepositoriy repo) {
   List<Todo> todos = repo.getAll();
   if (todos.isEmpty) {
-    print('Список задач пуст!');
+    print(redPen('Список задач пуст!'));
     return;
   }
   for (var todo in todos) {
@@ -57,22 +63,22 @@ void listCommand(TodoRepositoriy repo) {
 
 void doneCommand(TodoRepositoriy repo, List<String> parts) {
   if (parts.length < 2) {
-    print("Ошибка: укажите id");
+    print(redPen("Ошибка: укажите id"));
     return;
   }
   int id = int.parse(parts[1]);
   repo.complete(id);
-  print("Задача отмечена выполнена");
+  print(greenPen("Задача отмечена выполнена"));
 }
 
 void deleteCommand(TodoRepositoriy repo, List<String> parts) {
   if (parts.length < 2) {
-    print("Ошибка: укажите id");
+    print(redPen("Ошибка: укажите id"));
     return;
   }
   int id = int.parse(parts[1]);
   repo.delete(id);
-  print("Задача удалена");
+  print(greenPen("Задача удалена"));
 }
 
 bool handleCommand(repo, String input) {
@@ -96,10 +102,10 @@ bool handleCommand(repo, String input) {
         print("Выход из программы");
         return true;
       default:
-        print("Неизвестная команда");
+        print(bluePen("Неизвестная команда"));
     }
   } catch (e) {
-    print("Ошибка: $e");
+    print(redPen("Ошибка: $e"));
   }
   return false;
 }
